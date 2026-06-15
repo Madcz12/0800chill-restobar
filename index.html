@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>0800-CHILL | Restaurant • Bar • Games • Comedy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #F9F8F3;
+            --bg-card: #FFFFFF;
+            --primary: #1A2F23;
+            --accent: #E07A5F;
+            --accent-soft: #F4A261;
+            --secondary: #81B29A;
+            --text-dark: #1A1A1A;
+            --text-light: #4A4A4A;
+            --text-muted: #8C8C8C;
+            --shadow-soft: 0 2px 12px rgba(26, 47, 35, 0.04);
+            --shadow-hover: 0 10px 40px rgba(26, 47, 35, 0.08);
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(249, 248, 243, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(26, 47, 35, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -1px;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: opacity 0.2s;
+        }
+
+        nav a:hover {
+            opacity: 0.6;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-left: 20px;
+        }
+
+        .nav-icon {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            /* Refined gradient: Green (#3a5a40) expanded toward center, Red (#e5383b) on right */
+            background: linear-gradient(90deg, hsl(130, 29%, 16%) 0%, hsl(131, 21%, 19%) 50%, #e5383b 100%);
+            color: var(--bg-main);
+            margin-bottom: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 80%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 40px;
+            align-items: center;
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .hero-text {
+            z-index: 2;
+        }
+
+        .hero-tagline {
+            color: var(--secondary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--bg-main);
+        }
+
+        .hero-title span {
+            font-style: italic;
+            color: var(--secondary);
+        }
+
+        .hero-slogan {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: rgba(249, 248, 243, 0.8);
+            margin-bottom: 40px;
+            max-width: 450px;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--bg-main);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--bg-main);
+            border-color: var(--bg-main);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--bg-main);
+            border: 1px solid rgba(249, 248, 243, 0.3);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--bg-main);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-left-image {
+            filter: drop-shadow(0 0 25px rgba(255, 238, 0, 0.8));
+        }
+
+        .hero-right-image {
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .section-title span {
+            font-style: italic;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-sans);
+            color: var(--text-light);
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Featured Event */
+        .featured-event {
+            background: var(--bg-main);
+            padding-bottom: 0;
+        }
+
+        .event-card {
+            background: var(--bg-card);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(26, 47, 35, 0.05);
+            overflow: hidden;
+        }
+
+        .event-image {
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+            position: relative;
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.9;
+        }
+
+        .event-badge {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: var(--bg-main);
+            color: var(--primary);
+            padding: 8px 16px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            z-index: 2;
+        }
+
+        .event-content {
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .event-date {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .event-title {
+            font-family: var(--font-serif);
+            font-size: 2.8rem;
+            font-weight: 400;
+            margin-bottom: 24px;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .event-description {
+            color: var(--text-light);
+            margin-bottom: 32px;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Experiences Grid */
+        .experiences-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: rgba(26, 47, 35, 0.05);
+            border: 1px solid rgba(26, 47, 35, 0.05);
+        }
+
+        .experience-card {
+            background: var(--bg-card);
+            padding: 60px 40px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .experience-card:hover {
+            background: var(--bg-main);
+        }
+
+        .experience-icon {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            display: block;
+            color: var(--primary);
+        }
+
+        .experience-title {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 400;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .experience-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .menu-item {
+            background: var(--bg-card);
+            padding: 0;
+            border-bottom: 1px solid rgba(26, 47, 35, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .menu-item:hover {
+            opacity: 0.8;
+        }
+
+        .menu-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #eee;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .menu-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .menu-name {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .menu-description {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .menu-price {
+            color: var(--primary);
+            font-weight: 400;
+            font-size: 1.1rem;
+            font-family: var(--font-sans);
+        }
+
+        /* Games Section */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: rgba(26, 47, 35, 0.05);
+            border: 1px solid rgba(26, 47, 35, 0.05);
+        }
+
+        .game-card {
+            background: var(--bg-card);
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .game-card:hover {
+            background: var(--bg-main);
+        }
+
+        .game-image {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .game-title {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .game-players {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Events Section */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .event-item {
+            border: 1px solid rgba(26, 47, 35, 0.08);
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .event-item:hover {
+            border-color: var(--primary);
+        }
+
+        .event-type {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            color: var(--accent);
+        }
+
+        .event-item-title {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .event-item-date {
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .event-item-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .event-cover {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .event-cover span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Location Section */
+        .location-section {
+            background: var(--bg-card);
+            border-top: 1px solid rgba(26, 47, 35, 0.05);
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .location-info h3 {
+            font-family: var(--font-serif);
+            font-size: 2.22rem;
+            font-weight: 400;
+            margin-bottom: 40px;
+            color: var(--primary);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .info-text h4 {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .info-text p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .hours-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .hours-list .day {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .hours-list .day span:last-child {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-card);
+            padding: 70px 0 30px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 18px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 22px;
+            line-height: 1.7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            background: var(--bg-main);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            margin-bottom: 22px;
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 14px;
+        }
+
+        .footer-column a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 50px;
+            }
+
+            .hero-title {
+                font-size: 3.2rem;
+            }
+
+            .hero-slogan {
+                font-size: 1.3rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .experiences-grid,
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .games-grid,
+            .events-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .event-card {
+                grid-template-columns: 1fr;
+            }
+
+            .location-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header-content {
+                padding: 15px 20px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .hero-slogan {
+                font-size: 1.1rem;
+            }
+
+            .hero-content,
+            .container {
+                padding: 0 20px;
+            }
+
+            .experiences-grid,
+            .menu-grid,
+            .games-grid,
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">0800-CHILL</a>
+            <nav>
+                <a href="#experiencias">Experiencias</a>
+                <a href="#menu">Menu</a>
+                <a href="#juegos">Juegos</a>
+                <a href="#eventos">Eventos</a>
+                <a href="#ubicacion">Donde</a>
+                <div class="nav-icons">
+                    <a href="#" class="nav-icon">🔍</a>
+                    <a href="#" class="nav-icon">👜</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-image">
+                <img src="public/img/0800chillfont.PNG" alt="0800-CHILL Font" class="hero-left-image">
+            </div>
+            <div class="hero-text" style="text-align: center;">
+                <span class="hero-tagline">Restobar • Games • Comedy</span>
+                <h1 class="hero-title">Elevate Your <span>チル</span> Night.</h1>
+                <p class="hero-slogan" style="margin-left: auto; margin-right: auto;">Experience the perfect blend of premium dining, vintage arcade culture, and the city's best stand-up comedy.</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary">Book a Table</a>
+                    <a href="#eventos" class="btn btn-outline">View Events</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="public/img/0800chillpet.PNG" alt="0800-CHILL Mascot" class="hero-right-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Event Section -->
+    <section class="featured-event" id="evento">
+        <div class="container">
+            <div class="event-card">
+                <div class="event-image">
+                    <img src="public/img/0800chillejemplo1.PNG" alt="Comedy Night">
+                    <span class="event-badge">This Friday</span>
+                </div>
+                <div class="event-content">
+                    <span class="event-date">March 20, 2026 • 9:00 PM</span>
+                    <h2 class="event-title">Stand-Up <span>Showcase</span></h2>
+                    <p class="event-description">Our weekly showcase features the city's top talent and surprise guest headliners in an intimate, premium setting designed for the perfect night out.</p>
+                    <div class="event-buttons">
+                        <a href="#" class="btn btn-outline" style="color: var(--primary); border-color: var(--primary);">Secure Tickets</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiences Section -->
+    <section id="experiencias">
+        <div class="container" style="padding: 0;">
+            <div class="section-header">
+                <h2 class="section-title">The <span>Chill</span> Protocol</h2>
+                <p class="section-subtitle">A curated ecosystem for the modern socialite.</p>
+            </div>
+            <div class="experiences-grid">
+                <div class="experience-card">
+                    <span class="experience-icon">🍽️</span>
+                    <h3 class="experience-title">Artisanal Dining</h3>
+                    <p class="experience-desc">Fusion cuisine craftily prepared by our resident chefs.</p>
+                </div>
+                <div class="experience-card">
+                    <span class="experience-icon">🍸</span>
+                    <h3 class="experience-title">Mixology Lab</h3>
+                    <p class="experience-desc">Eclectic cocktails designed to elevate your palate.</p>
+                </div>
+                <div class="experience-card">
+                    <span class="experience-icon">🕹️</span>
+                    <h3 class="experience-title">Retro Games</h3>
+                    <p class="experience-desc">Premium arcade experience featuring the classics you love.</p>
+                </div>
+                <div class="experience-card">
+                    <span class="experience-icon">🎤</span>
+                    <h3 class="experience-title">Live Comedy</h3>
+                    <p class="experience-desc">Curated stand-up shows every single weekend.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Seasonal <span>Favorites</span></h2>
+                <p class="section-subtitle">Exquisite flavors from our kitchen and bar.</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400" alt="Chill Bowl">
+                    </div>
+                    <div class="menu-name">Signature Chill Bowl</div>
+                    <p class="menu-description">Fresh greens, roasted seeds, and ginger dressing.</p>
+                    <div class="menu-price">$16.00</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1583338917451-face2751d8d5?auto=format&fit=crop&q=80&w=400" alt="Arcade Burger">
+                    </div>
+                    <div class="menu-name">Arcade Smash Burger</div>
+                    <p class="menu-description">Double patty, secret sauce, and brioche bun.</p>
+                    <div class="menu-price">$18.00</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=400" alt="Cyber Cocktail">
+                    </div>
+                    <div class="menu-name">Cyber-Neon Cocktail</div>
+                    <p class="menu-description">Gin, elderflower, and house-made violet syrup.</p>
+                    <div class="menu-price">$14.00</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&q=80&w=400" alt="Sweet Arcade">
+                    </div>
+                    <div class="menu-name">Retro Lava Cake</div>
+                    <p class="menu-description">Dark chocolate with a molten raspberry core.</p>
+                    <div class="menu-price">$12.00</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="juegos">
+        <div class="container" style="padding: 0;">
+            <div class="section-header">
+                <h2 class="section-title">Analogue <span>Leisure</span></h2>
+                <p class="section-subtitle">Unplug and reconnect with our curated library of tabletop experiences.</p>
+            </div>
+            <div class="games-grid">
+                <div class="game-card">
+                    <div class="game-image">🎯</div>
+                    <h3 class="game-title">Classic Jenga</h3>
+                    <p class="game-players">2-6 PLAYERS</p>
+                </div>
+                <div class="game-card">
+                    <div class="game-image">🃏</div>
+                    <h3 class="game-title">Modern Uno</h3>
+                    <p class="game-players">2-10 PLAYERS</p>
+                </div>
+                <div class="game-card">
+                    <div class="game-image">🎲</div>
+                    <h3 class="game-title">Vintage Dice</h3>
+                    <p class="game-players">2-6 PLAYERS</p>
+                </div>
+                <div class="game-card">
+                    <div class="game-image">♠️</div>
+                    <h3 class="game-title">Premium Cards</h3>
+                    <p class="game-players">2-8 PLAYERS</p>
+                </div>
+                <div class="game-card">
+                    <div class="game-image">🧩</div>
+                    <h3 class="game-title">Wooden Puzzles</h3>
+                    <p class="game-players">1-4 PLAYERS</p>
+                </div>
+                <div class="game-card">
+                    <div class="game-image">🏆</div>
+                    <h3 class="game-title">Grand Masters</h3>
+                    <p class="game-players">VARIOUS</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events-section" id="eventos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Upcoming <span>Functions</span></h2>
+                <p class="section-subtitle">Exclusive events for the 0800 community.</p>
+            </div>
+            <div class="events-grid">
+                <div class="event-item">
+                    <span class="event-type">Comedy Showcase</span>
+                    <h3 class="event-item-title">The Late Night Mic</h3>
+                    <p class="event-item-date">Every Saturday • 21:00</p>
+                    <p class="event-item-desc">Premium stand-up comedy featuring city headliners and rising stars in an intimate, high-end atmosphere.</p>
+                    <p class="event-cover">COVER: <span>$20</span></p>
+                </div>
+                <div class="event-item">
+                    <span class="event-type">Acoustic Sessions</span>
+                    <h3 class="event-item-title">Vinyl & Gin</h3>
+                    <p class="event-item-date">Fridays • 22:00</p>
+                    <p class="event-item-desc">Live jazz and soul sets paired with our premium botanical menu and artisan cocktails.</p>
+                    <p class="event-cover">COVER: <span>$15</span></p>
+                </div>
+                <div class="event-item">
+                    <span class="event-type">Cultural Trivia</span>
+                    <h3 class="event-item-title">Decade Wars</h3>
+                    <p class="event-item-date">Wednesdays • 20:00</p>
+                    <p class="event-item-desc">Test your knowledge of the 80s, 90s, and 00s in our competitive, high-stakes trivia sessions.</p>
+                    <p class="event-cover">COVER: <span>FREE</span></p>
+              <!-- Location Section -->
+    <section class="location-section" id="ubicacion">
+        <div class="container">
+            <div class="location-content">
+                <div class="location-info">
+                    <h3>FIND THE <span>VIBE</span></h3>
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-text">
+                            <h4>Location</h4>
+                            <p>Av. Principal 123, Central District</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">🕒</div>
+                        <div class="info-text">
+                            <h4>Hours</h4>
+                            <div class="hours-list">
+                                <div class="day"><span>Mon - Thu</span> <span>16:00 - 00:00</span></div>
+                                <div class="day"><span>Fri - Sat</span> <span>16:00 - 02:00</span></div>
+                                <div class="day"><span>Sunday</span> <span>12:00 - 22:00</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="location-map">
+                    <div style="width: 100%; height: 400px; background: var(--bg-main); display: flex; align-items: center; justify-content: center; color: var(--text-muted); border: 1px solid rgba(26, 47, 35, 0.05);">
+                        [ Premium Map Placeholder ]
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">0800-CHILL</a>
+                    <p>The intersection of gourmet dining, retro culture, and curated entertainment. Elevate your night with us.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" style="text-decoration: none;">IG</a>
+                        <a href="#" class="social-link" style="text-decoration: none;">TW</a>
+                        <a href="#" class="social-link" style="text-decoration: none;">FB</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Direct</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 12px;"><a href="#menu" style="text-decoration: none; color: var(--text-light);">Menu</a></li>
+                        <li style="margin-bottom: 12px;"><a href="#juegos" style="text-decoration: none; color: var(--text-light);">Games</a></li>
+                        <li style="margin-bottom: 12px;"><a href="#eventos" style="text-decoration: none; color: var(--text-light);">Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Concierge</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 12px;"><a href="#" style="text-decoration: none; color: var(--text-light);">+1 0800-CHILL</a></li>
+                        <li style="margin-bottom: 12px;"><a href="#" style="text-decoration: none; color: var(--text-light);">rsvp@0800chill.com</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 12px;"><a href="#" style="text-decoration: none; color: var(--text-light);">Privacy</a></li>
+                        <li style="margin-bottom: 12px;"><a href="#" style="text-decoration: none; color: var(--text-light);">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 0800-CHILL. Designed for the discerning. | 🐾 Pet Friendly</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
